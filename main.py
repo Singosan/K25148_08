@@ -34,21 +34,31 @@ def janken_play():
     cpu = random.choice(["rock", "scissor", "paper"])
 
     # じゃんけん処理
-    if hand == cpu:
+    settai = request.form.get("is_settai") is not "on"
+    if hand == cpu and not settai:
         result_message = "あいこ"
     else:
         if hand == "rock":
             if cpu == "scissor":
+                result_message = "{}の勝ち".format(name)
+            elif settai:
+                cpu = "scissor"
                 result_message = "{}の勝ち".format(name)
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+            elif settai:
+                cpu = "paper"
+                result_message = "{}の勝ち".format(name)
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
+                result_message = "{}の勝ち".format(name)
+            elif settai:
+                cpu = "rock"
                 result_message = "{}の勝ち".format(name)
             else:
                 result_message = "{}の負け".format(name)
