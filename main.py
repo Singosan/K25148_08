@@ -84,7 +84,7 @@ def uranai():
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
     incorrect = False
-    name = request.form.get("name")
+    name = request.form.get("name").strip()
     if not name:
         incorrect = True
 
@@ -101,7 +101,30 @@ def uranai_play():
     except ValueError:
         incorrect = True
 
-    return render_template('uranai_play.html')
+    if not incorrect:
+        results_table = [5, 1, 3, 2, 4]
+        diff = abs(today_int - birth_int)
+        index = (diff * len(name)) % 5
+        uranai_rank = results_table[index]
+    else:
+        uranai_rank = 1
+
+    if uranai_rank == 5:
+        result_message = "★★★★★ 特大吉"
+    elif uranai_rank == 4:
+        result_message = "★★★★⭐︎ 大吉"
+    elif uranai_rank == 3:
+        result_message = "★★★⭐︎⭐︎ 吉"
+    elif uranai_rank == 2:
+        result_message = "★★⭐︎⭐︎⭐︎ 小吉"
+    else:
+        result_message = "★⭐︎⭐︎⭐︎⭐︎ 凶"
+
+    if incorrect:
+        result_message = "入力不備で占えませんでした"
+
+    return render_template('uranai_play.html',
+                           result_message=result_message)
 
 
 if __name__ == '__main__':
