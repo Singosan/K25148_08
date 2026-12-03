@@ -34,21 +34,32 @@ def janken_play():
     cpu = random.choice(["rock", "scissor", "paper"])
 
     # じゃんけん処理
-    if hand == cpu:
+    settai = request.form.get("is_settai") is not None
+    win = False
+    if hand == cpu and not settai:
         result_message = "あいこ"
     else:
         if hand == "rock":
+            if settai:
+                cpu = "scissor"
             if cpu == "scissor":
+                win = True
                 result_message = "{}の勝ち".format(name)
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
+            if settai:
+                cpu = "paper"
             if cpu == "paper":
+                win = True
                 result_message = "{}の勝ち".format(name)
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
+            if settai:
+                cpu = "rock"
             if cpu == "rock":
+                win = True
                 result_message = "{}の勝ち".format(name)
             else:
                 result_message = "{}の負け".format(name)
@@ -60,7 +71,8 @@ def janken_play():
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
+                           cpu=cpu,
+                           is_win=win)
 
 
 if __name__ == '__main__':
