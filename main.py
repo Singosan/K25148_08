@@ -1,4 +1,5 @@
 from flask import Flask, request, render_template
+from datetime import datetime
 import random # ランダムデータ作成のためのライブラリ
 
 app = Flask(__name__)
@@ -73,6 +74,34 @@ def janken_play():
                            hand=hand,
                            cpu=cpu,
                            is_win=win)
+
+
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    incorrect = False
+    name = request.form.get("name")
+    if not name:
+        incorrect = True
+
+    birthday_str = request.form.get("birthday")
+
+    # 現在日付を yyyyMMdd 形式の整数にする例 (例: 20261116)
+    today_int = int(datetime.now().strftime("%Y%m%d"))
+
+    # ハイフン区切りの日付文字列("2005-04-01")を検証して yyyyMMdd 形式の整数にする例
+    # 不正な日付や未入力の場合は ValueError が発生するため try ~ except で捕捉できます
+    try:
+        birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")
+        birth_int = int(birth_date.strftime("%Y%m%d"))
+    except ValueError:
+        incorrect = True
+
+    return render_template('uranai_play.html')
 
 
 if __name__ == '__main__':
